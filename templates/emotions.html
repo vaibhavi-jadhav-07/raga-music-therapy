@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emotions – SwarSanidhya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+      body {
+    font-family: 'Cinzel Decorative', cursive;
+    text-align: center;
+    background: url("https://img.freepik.com/free-vector/vasant-panchami-celebration-background-vector-illustration_460848-8867.jpg?semt=ais_incoming&w=740&q=80") no-repeat center center / cover;
+    padding: 20px;
+}
+
+        h1 {
+            font-size: 2.5em;
+            color: #4b2c20;
+        }
+        select, button {
+            font-size: 1.2em;
+            padding: 8px 12px;
+            margin: 10px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+        }
+        button {
+            background: #4b2c20;
+            color: white;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2d1b15;
+        }
+    </style>
+</head>
+<body>
+    <h1>💖 Ragas for Emotions</h1>
+
+    <p>Select your current mood:</p>
+    <select id="moodSelector">
+        <option value="Joy">😊 Joy</option>
+        <option value="Peace">🌸 Peace</option>
+        <option value="Sadness">😢 Sadness</option>
+        <option value="Energy">⚡ Energy</option>
+        <option value="Love">❤️ Love</option>
+        <option value="Devotion">🙏 Devotion</option>
+        <option value="Loneliness">🌙 Loneliness</option>
+        <option value="Romantic">💞 Romantic</option>
+        <option value="Hope">🌈 Hope</option>
+        <option value="Anger">🔥 Anger</option>
+        <option value="Confidence">💪 Confidence</option>
+    </select>
+    <button onclick="showRaga()">Find My Raga</button>
+
+    <div class="result" id="result"></div>
+
+    <p><a href="{{ url_for('home') }}">⬅ Back to Home</a></p>
+
+    <script>
+        function showRaga() {
+            let mood = document.getElementById("moodSelector").value;
+            let ragaMap = {
+                "Joy": "🎶 Raga Desh",
+                "Peace": "🎶 Raga Yaman",
+                "Sadness": "🎶 Raga Todi",
+                "Energy": "🎶 Raga Bhairavi",
+                "Love": "🎶 Raga Kafi",
+                "Devotion": "🎶 Raga Bhairav",
+                "Loneliness": "🎶 Raga Darbari Kanada",
+                "Romantic": "🎶 Raga Pilu",
+                "Hope": "🎶 Raga Hamsadhwani",
+                "Anger": "🎶 Raga Malkauns",
+                "Confidence": "🎶 Raga Bihag"
+            };
+
+            document.getElementById("result").innerHTML = 
+                "✨ Based on your mood (" + mood + "), listen to: <br><b>" + ragaMap[mood] + "</b>";
+        }
+    </script>
+</body>
+</html>

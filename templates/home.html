@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SwarSanidhya – Raga Music Therapy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Ancient + Anime inspired aesthetic */
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+            background: url("https://i.pinimg.com/736x/ef/34/ed/ef34edccec46f892bbb3d055af8d713f.jpg") no-repeat center center fixed;
+            background-size: cover;
+            color: #f8f5f0;
+            text-align: center;
+        }
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.65);
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 3rem;
+            color: #ffdf80;
+            text-shadow: 0px 0px 15px #ff9f1c, 0px 0px 25px #d72638;
+            margin-bottom: 15px;
+        }
+
+        .emoji {
+            font-size: 2rem;
+        }
+
+        p {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #eaeaea;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #d72638, #ff9f1c);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.4);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, #ff9f1c, #d72638);
+        }
+
+        /* Anime aesthetic floating effect */
+        .floating-notes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .note {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 10s linear infinite;
+            opacity: 0.7;
+            color: #ffdf80;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="overlay">
+    <h1>🎶 SwarSanidhya 🎶</h1>
+    <p>"Where every Raga becomes a pathway to peace and healing."</p>
+
+    <!-- Button to toggle ragas -->
+    <button onclick="
+        let info=document.getElementById('raga-info');
+        info.style.display = (info.style.display==='block' ? 'none' : 'block');
+    ">
+        Explore Ragas
+    </button>
+
+
+    <!-- 🔹 Navigation links -->
+    <div class="nav-links" style="margin-top: 20px;">
+        <a href="{{ url_for('therapy') }}">🎵 Therapy</a> |
+        <a href="{{ url_for('emotions') }}">💖 Emotions</a> |
+        <a href="{{ url_for('ragas') }}">🎶 Explore Ragas</a>
+    </div>
+
+    <!-- Hidden Raga info section -->
+    <div id="raga-info" style="display:none; margin-top:20px; 
+        background: rgba(0,0,0,0.6); 
+        padding: 20px; 
+        border-radius: 15px; 
+        border: 2px solid #ffdf80; 
+        max-width: 600px; 
+        margin-left: auto; 
+        margin-right: auto; 
+        box-shadow: 0px 0px 15px #ff9f1c;">
+        
+        <h2 style="color:#ffdf80; font-family: 'Cinzel Decorative', cursive;">Explore Ragas</h2>
+        <p style="font-style: italic; color:#f8f5f0;">Discover the healing power of music:</p>
+        <ul style="text-align: left; font-size: 1.1rem; color:#eaeaea; line-height: 1.6;">
+            <li><b>Bhairav</b> – Calms the mind in the morning.</li>
+            <li><b>Darbari</b> – Relieves tension and anxiety.</li>
+            <li><b>Yaman</b> – Inspires peace in the evening.</li>
+        </ul>
+    </div>
+</div>
+
+
+    <!-- Floating anime notes -->
+    <div class="floating-notes">
+        <div class="note" style="left: 10%; animation-delay: 0s;">🎵</div>
+        <div class="note" style="left: 25%; animation-delay: 2s;">🎶</div>
+        <div class="note" style="left: 40%; animation-delay: 4s;">🎼</div>
+        <div class="note" style="left: 60%; animation-delay: 1s;">🎵</div>
+        <div class="note" style="left: 75%; animation-delay: 3s;">🎶</div>
+        <div class="note" style="left: 90%; animation-delay: 5s;">🎼</div>
+    </div>
+</body>
+</html>

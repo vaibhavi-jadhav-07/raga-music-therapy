@@ -1,0 +1,50 @@
+/* Ancient textured background */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Georgia', serif;
+    background: url('https://covers.stocktune.com/public/7/9/2/792f4315-fded-4237-9d1f-e88792bcf47c_large/raga-melody-stocktune.jpg');
+    background-color: #f5f0e1;
+    background-size: cover;
+    color: #3b2f2f;
+}
+
+/* Dark overlay for readability */
+.overlay {
+    background: rgba(0, 0, 0, 0.5);
+    text-align: center;
+    padding: 100px 20px;
+    color: #fdf6e3;
+}
+
+/* Heading style */
+h1 {
+    font-size: 3rem;
+    font-family: 'Papyrus', cursive;
+    color: #e0c097;
+    text-shadow: 2px 2px 5px #000;
+}
+
+/* Quotes */
+p {
+    font-size: 1.2rem;
+    font-style: italic;
+    margin: 10px 0;
+}
+
+/* Button */
+.explore-btn {
+    background: #a0522d;
+    color: #fff;
+    padding: 12px 25px;
+    border: none;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+.explore-btn:hover {
+    background: #8b4513;
+}
+

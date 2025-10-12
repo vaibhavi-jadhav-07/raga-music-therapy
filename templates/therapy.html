@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Music Therapy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Raleway', sans-serif;
+      line-height: 1.6;
+      background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxZ_5BpH-vmk8xUiDr4vXPulC7qt-gPyNTSA&s') no-repeat center/cover;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    /* Dark overlay for readability */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+      z-index: -1;
+    }
+
+    /* Hero Section */
+    header {
+      text-align: center;
+      padding: 120px 20px;
+      color: white;
+      position: relative;
+    }
+    header h1 {
+      font-size: 3rem;
+      margin: 0;
+      text-shadow: 2px 2px 6px #000;
+    }
+    header p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+    .scroll-down {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      animation: bounce 1.5s infinite;
+      cursor: pointer;
+      color: white;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 10px); }
+    }
+
+    /* Sections */
+    section {
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease;
+      background: rgba(255,255,255,0.85);
+      border-radius: 12px;
+      margin-bottom: 40px;
+    }
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    h2 {
+      color: #5a2d82;
+      margin-bottom: 15px;
+      font-size: 2rem;
+      text-align: center;
+    }
+
+    /* Quote Block */
+    .quote-block {
+      padding: 100px 20px;
+      text-align: center;
+      color: white;
+      font-size: 1.5rem;
+      font-style: italic;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+    }
+
+    /* Accordion */
+    .accordion {
+      background: #fff;
+      border-radius: 10px;
+      margin: 10px 0;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      cursor: pointer;
+    }
+    .accordion h3 {
+      margin: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.2rem;
+    }
+    .accordion-content {
+      display: none;
+      padding-top: 10px;
+      font-size: 0.95rem;
+    }
+    .accordion.active .accordion-content {
+      display: block;
+    }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      background: rgba(244,235,255,0.9);
+      padding: 40px 20px;
+      border-radius: 15px;
+    }
+    .cta button {
+      padding: 12px 25px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background: #5a2d82;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .cta button:hover {
+      background: #7a44aa;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(240,235,248,0.9);
+      font-size: 0.9rem;
+      margin-top: 40px;
+      border-radius: 10px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero -->
+<header>
+  <h1>🎶 Music Therapy</h1>
+  <p>Heal your body, mind & soul through the power of ragas</p>
+  <div class="scroll-down" onclick="document.getElementById('intro').scrollIntoView({behavior:'smooth'})">⬇</div>
+</header>
+
+<section id="intro">
+  <h2>What is Music Therapy?</h2>
+  <p>
+    Music therapy uses the healing power of sound to improve emotional, mental, and physical well-being. 
+    In Indian classical tradition, <b>ragas are not just melodies, but energies</b> that balance moods and bring peace.
+  </p>
+</section>
+
+<div class="quote-block">
+  “Where words leave off, music begins.”
+</div>
+
+<section>
+  <h2>✨ Ancient Wisdom</h2>
+  <p>
+    In the <b>Samaveda</b>, music was described as divine. Legends say Tansen’s <b>Raga Deepak</b> could light lamps, 
+    while <b>Raga Megh Malhar</b> could bring rain — showing how deeply ragas influenced life.
+  </p>
+</section>
+
+<section>
+  <h2>📌 Modern Facts</h2>
+  <ul style="line-height:1.8; list-style:none; padding:0;">
+    <li>🎶 Listening to music lowers <b>cortisol</b> (stress hormone).</li>
+    <li>🧘 Certain ragas balance <b>chakras</b> and energy flow.</li>
+    <li>💤 Raga Darbari helps with <b>sleep & relaxation</b>.</li>
+    <li>💖 Used in hospitals for patients with <b>depression and anxiety</b>.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>🌸 Why Music Therapy Matters Today</h2>
+  <p>
+    In today’s fast life, stress and anxiety are rising. Unlike medicines, music therapy is 
+    <b>natural, safe, and deeply healing</b>.  
+    It restores harmony in <b>body, mind, and soul</b> — anytime, anywhere.
+  </p>
+</section>
+
+<section>
+  <h2>Benefits of Raga Therapy</h2>
+  <ul style="list-style:none; padding:0;">
+    <li>✨ Reduces stress and anxiety</li>
+    <li>🧘 Improves focus and memory</li>
+    <li>💤 Helps with better sleep</li>
+    <li>💖 Boosts emotional well-being</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Popular Ragas for Healing</h2>
+
+  <div class="accordion">
+    <h3>Raga Bhairavi <span>➕</span></h3>
+    <div class="accordion-content">
+      <p>Known for relaxation and emotional stability.</p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <h3>Raga Yaman <span>➕</span></h3>
+    <div class="accordion-content">
+      <p>Creates calmness and peace in the evening.</p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <h3>Raga Darbari <span>➕</span></h3>
+    <div class="accordion-content">
+      <p>Helps reduce stress and aids sleep.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>🌸 Start Your Healing Journey</h2>
+  <p>Listen to curated playlists and simple exercises for daily relaxation.</p>
+  <button onclick="alert('Coming soon: Healing Playlist!')">Explore Playlists</button>
+</section>
+
+<footer>
+  <p>🌸 "Where words fail, music speaks." 🌸</p>
+  <a href="/">← Back to Home</a>
+</footer>
+
+<script>
+  // Fade-in effect
+  const sections = document.querySelectorAll("section");
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+      }
+    });
+  }, { threshold: 0.2 });
+  sections.forEach(section => observer.observe(section));
+
+  // Accordion toggle
+  const accordions = document.querySelectorAll(".accordion");
+  accordions.forEach(acc => {
+    acc.addEventListener("click", () => {
+      acc.classList.toggle("active");
+      const span = acc.querySelector("span");
+      span.textContent = acc.classList.contains("active") ? "➖" : "➕";
+    });
+  });
+</script>
+
+</body>
+</html>

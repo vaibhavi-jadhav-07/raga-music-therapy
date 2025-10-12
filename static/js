@@ -1,0 +1,16 @@
+console.log("Raga Music Therapy page loaded!");
+
+<script>
+  // Fade-in on scroll for sections & quote
+  const faders = document.querySelectorAll("section, .quote-block");
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+      }
+    });
+  }, { threshold: 0.3 });
+
+  faders.forEach(el => observer.observe(el));
+</script>
