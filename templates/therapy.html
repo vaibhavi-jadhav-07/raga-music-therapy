@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <title>Music Therapy</title>
   <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500&display=swap" rel="stylesheet">
+
   <style>
     body {
       margin: 0;
@@ -14,32 +15,38 @@
       scroll-behavior: smooth;
     }
 
-    /* Dark overlay for readability */
     body::before {
       content: "";
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 100%;
-      background: rgba(0,0,0,0.4);
+      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.4));
       z-index: -1;
     }
 
-    /* Hero Section */
     header {
       text-align: center;
       padding: 120px 20px;
       color: white;
       position: relative;
     }
+
     header h1 {
       font-size: 3rem;
       margin: 0;
-      text-shadow: 2px 2px 6px #000;
+      text-shadow: 0 0 18px #000, 0 0 25px #8e44ad;
+      letter-spacing: 2px;
+      border-bottom: 2px solid rgba(255,255,255,0.4);
+      display: inline-block;
+      padding-bottom: 8px;
     }
+
     header p {
       font-size: 1.2rem;
       margin-top: 10px;
+      opacity: 0.9;
     }
+
     .scroll-down {
       position: absolute;
       bottom: 30px;
@@ -48,14 +55,15 @@
       font-size: 2rem;
       animation: bounce 1.5s infinite;
       cursor: pointer;
-      color: white;
+      color: #ffddee;
+      text-shadow: 0 0 10px #fff;
     }
+
     @keyframes bounce {
       0%, 100% { transform: translate(-50%, 0); }
       50% { transform: translate(-50%, 10px); }
     }
 
-    /* Sections */
     section {
       padding: 60px 20px;
       max-width: 900px;
@@ -63,94 +71,143 @@
       opacity: 0;
       transform: translateY(40px);
       transition: all 1s ease;
-      background: rgba(255,255,255,0.85);
-      border-radius: 12px;
-      margin-bottom: 40px;
+      background: rgba(255,255,255,0.88);
+      border-radius: 14px;
+      margin-bottom: 55px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+      border-top: 5px solid #8e44ad;
     }
+
     section.show {
       opacity: 1;
       transform: translateY(0);
     }
+
     h2 {
       color: #5a2d82;
-      margin-bottom: 15px;
-      font-size: 2rem;
+      margin-bottom: 18px;
+      font-size: 2.1rem;
       text-align: center;
+      font-weight: 700;
+      text-shadow: 0 0 4px rgba(90,45,130,0.2);
+      position: relative;
     }
 
-    /* Quote Block */
+    h2::after {
+      content: "ॐ";
+      display: block;
+      margin: 12px auto 0;
+      font-size: 24px;
+      color: #8e44ad;
+      opacity: 0.9;
+    }
+
     .quote-block {
       padding: 100px 20px;
       text-align: center;
       color: white;
-      font-size: 1.5rem;
+      font-size: 1.7rem;
+      font-weight: 600;
       font-style: italic;
-      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+      text-shadow: 0 0 12px rgba(0,0,0,0.8);
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.45));
+      border-top: 2px solid rgba(255,255,255,0.4);
+      border-bottom: 2px solid rgba(255,255,255,0.4);
     }
 
-    /* Accordion */
     .accordion {
       background: #fff;
-      border-radius: 10px;
+      border-radius: 12px;
       margin: 10px 0;
-      padding: 15px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
       cursor: pointer;
+      border-left: 5px solid #8e44ad;
+      transition: 0.3s;
     }
+
+    .accordion:hover { transform: translateX(4px); }
+
     .accordion h3 {
       margin: 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 1.2rem;
+      font-weight: 700;
     }
+
     .accordion-content {
       display: none;
-      padding-top: 10px;
+      padding-top: 12px;
       font-size: 0.95rem;
-    }
-    .accordion.active .accordion-content {
-      display: block;
+      border-top: 1px solid #eee;
+      margin-top: 12px;
     }
 
-    /* CTA */
+    .accordion.active { background: #f7edff; }
+
     .cta {
       text-align: center;
-      background: rgba(244,235,255,0.9);
+      background: linear-gradient(135deg, #f3e6ff, #f7f1ff);
       padding: 40px 20px;
-      border-radius: 15px;
-    }
-    .cta button {
-      padding: 12px 25px;
-      font-size: 1rem;
-      border: none;
-      border-radius: 8px;
-      background: #5a2d82;
-      color: white;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-    .cta button:hover {
-      background: #7a44aa;
+      border-radius: 18px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+      border: 2px solid #d9c9ff;
     }
 
-    /* Footer */
     footer {
       text-align: center;
-      padding: 20px;
-      background: rgba(240,235,248,0.9);
-      font-size: 0.9rem;
+      padding: 25px;
+      font-size: 1rem;
       margin-top: 40px;
+      background: rgba(250,240,255,0.9);
+      border-radius: 14px;
+      border-top: 4px solid #8e44ad;
+      color: #5a2d82;
+      font-weight: 600;
+    }
+
+    footer::after {
+      content: "नादब्रह्म — संगीतं परमं औषधम्";
+      display: block;
+      margin-top: 6px;
+      font-size: 0.95rem;
+      opacity: 0.9;
+      color: #7a3fa1;
+    }
+
+    .waveform {
+      width: 100%;
+      height: 35px;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      margin-top: 10px;
+    }
+
+    .waveform div {
+      width: 4px;
+      background: #7b3fa1;
       border-radius: 10px;
-      max-width: 900px;
-      margin-left: auto;
-      margin-right: auto;
+      animation: wave 1s ease-in-out infinite;
+    }
+
+    @keyframes wave {
+      0% { height: 5px; }
+      50% { height: 25px; }
+      100% { height: 5px; }
     }
   </style>
 </head>
+
 <body>
 
-<!-- Hero -->
+<!-- Om audio removed -->
+
+
 <header>
   <h1>🎶 Music Therapy</h1>
   <p>Heal your body, mind & soul through the power of ragas</p>
@@ -160,10 +217,35 @@
 <section id="intro">
   <h2>What is Music Therapy?</h2>
   <p>
-    Music therapy uses the healing power of sound to improve emotional, mental, and physical well-being. 
-    In Indian classical tradition, <b>ragas are not just melodies, but energies</b> that balance moods and bring peace.
+    Music therapy uses the healing power of sound to improve emotional, mental, and physical well-being.
+    In Indian classical tradition, <b>ragas are energies</b> that balance moods and bring peace.
   </p>
 </section>
+
+
+<!-- 🌟 Ancient Om Story Block -->
+<div id="ancientStoryBlock" style="position: relative; padding-bottom:20px;">
+
+    <div id="glow-om" style="
+        font-size:50px; text-align:center; margin-top:30px;
+        color:#ffe8ff; text-shadow:0 0 15px #d49cff,0 0 25px #8e44ad;
+        animation:omPulse 3s infinite ease-in-out;">
+        ॐ
+    </div>
+
+    <div style="
+        text-align:center; margin:20px auto; max-width:700px; color:#f6eaff;
+        font-size:1.25rem; line-height:1.6; font-style:italic;
+        animation:fadeIn 2.2s ease-out forwards; opacity:0;">
+        “In prachin Bharat, rishis believed the universe was born from a single sound — <b>Om</b>.<br>
+        From this cosmic vibration emerged the first ragas, each carrying the power to heal<br>
+        the mind, awaken consciousness, and restore balance.”
+    </div>
+
+</div>
+
+<!-- Om audio removed -->
+
 
 <div class="quote-block">
   “Where words leave off, music begins.”
@@ -172,38 +254,47 @@
 <section>
   <h2>✨ Ancient Wisdom</h2>
   <p>
-    In the <b>Samaveda</b>, music was described as divine. Legends say Tansen’s <b>Raga Deepak</b> could light lamps, 
-    while <b>Raga Megh Malhar</b> could bring rain — showing how deeply ragas influenced life.
+    In the <b>Samaveda</b>, music was described as divine. Legends say Tansen’s <b>Raga Deepak</b> could light lamps,
+    while <b>Raga Megh Malhar</b> could bring rain.
   </p>
 </section>
 
 <section>
   <h2>📌 Modern Facts</h2>
   <ul style="line-height:1.8; list-style:none; padding:0;">
-    <li>🎶 Listening to music lowers <b>cortisol</b> (stress hormone).</li>
-    <li>🧘 Certain ragas balance <b>chakras</b> and energy flow.</li>
-    <li>💤 Raga Darbari helps with <b>sleep & relaxation</b>.</li>
-    <li>💖 Used in hospitals for patients with <b>depression and anxiety</b>.</li>
+    <li>🎶 Lowers <b>cortisol</b></li>
+    <li>🧘 Balances <b>chakras</b></li>
+    <li>💤 Improves <b>sleep & relaxation</b></li>
+    <li>💖 Helps with <b>anxiety & depression</b></li>
   </ul>
-</section>
-
-<section>
-  <h2>🌸 Why Music Therapy Matters Today</h2>
-  <p>
-    In today’s fast life, stress and anxiety are rising. Unlike medicines, music therapy is 
-    <b>natural, safe, and deeply healing</b>.  
-    It restores harmony in <b>body, mind, and soul</b> — anytime, anywhere.
-  </p>
 </section>
 
 <section>
   <h2>Benefits of Raga Therapy</h2>
-  <ul style="list-style:none; padding:0;">
-    <li>✨ Reduces stress and anxiety</li>
-    <li>🧘 Improves focus and memory</li>
-    <li>💤 Helps with better sleep</li>
-    <li>💖 Boosts emotional well-being</li>
-  </ul>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+
+    <div style="padding:20px; background:rgba(255,255,255,0.85); border-radius:14px; border-left:6px solid #7a44aa;">
+      <h3>✨ Stress Reduction</h3>
+      <p>Ragas calm the nervous system & reduce anxiety.</p>
+    </div>
+
+    <div style="padding:20px; background:rgba(255,255,255,0.85); border-radius:14px; border-left:6px solid #7a44aa;">
+      <h3>🧘 Deep Focus</h3>
+      <p>Improves concentration & memory power.</p>
+    </div>
+
+    <div style="padding:20px; background:rgba(255,255,255,0.85); border-radius:14px; border-left:6px solid #7a44aa;">
+      <h3>💤 Restful Sleep</h3>
+      <p>Slow ragas help your body relax naturally.</p>
+    </div>
+
+    <div style="padding:20px; background:rgba(255,255,255,0.85); border-radius:14px; border-left:6px solid #7a44aa;">
+      <h3>💖 Emotional Balance</h3>
+      <p>Improves mood & emotional clarity.</p>
+    </div>
+
+  </div>
 </section>
 
 <section>
@@ -213,6 +304,7 @@
     <h3>Raga Bhairavi <span>➕</span></h3>
     <div class="accordion-content">
       <p>Known for relaxation and emotional stability.</p>
+      <div class="waveform" id="wf-bhairavi"></div>
     </div>
   </div>
 
@@ -220,6 +312,7 @@
     <h3>Raga Yaman <span>➕</span></h3>
     <div class="accordion-content">
       <p>Creates calmness and peace in the evening.</p>
+      <div class="waveform" id="wf-yaman"></div>
     </div>
   </div>
 
@@ -227,42 +320,108 @@
     <h3>Raga Darbari <span>➕</span></h3>
     <div class="accordion-content">
       <p>Helps reduce stress and aids sleep.</p>
+      <div class="waveform" id="wf-darbari"></div>
     </div>
   </div>
+
 </section>
 
 <section class="cta">
   <h2>🌸 Start Your Healing Journey</h2>
   <p>Listen to curated playlists and simple exercises for daily relaxation.</p>
-  <button onclick="alert('Coming soon: Healing Playlist!')">Explore Playlists</button>
+
+  <!-- ✨ Glowing Star Button That Opens Emotions Page -->
+  <a href="{{ url_for('emotions') }}" 
+     style="
+        display:inline-block;
+        font-size:45px;
+        text-decoration:none;
+        cursor:pointer;
+        margin-top:15px;
+        color:#ffccff;
+        text-shadow:0 0 15px #ff99ff, 0 0 25px #d680ff;
+        animation:starPulse 1.5s infinite ease-in-out;
+     ">
+     ✨
+  </a>
 </section>
+
+<!-- ✨ Star Animation -->
+<style>
+@keyframes starPulse {
+  0%   { transform:scale(1);   opacity:0.85; }
+  50%  { transform:scale(1.35); opacity:1;    text-shadow:0 0 25px #ffb3ff; }
+  100% { transform:scale(1);   opacity:0.85; }
+}
+</style>
+
 
 <footer>
   <p>🌸 "Where words fail, music speaks." 🌸</p>
   <a href="/">← Back to Home</a>
 </footer>
 
-<script>
-  // Fade-in effect
-  const sections = document.querySelectorAll("section");
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("show");
-      }
-    });
-  }, { threshold: 0.2 });
-  sections.forEach(section => observer.observe(section));
 
-  // Accordion toggle
+<!-- ⭐ JAVASCRIPT -->
+<script>
+  /* Section Reveal */
+  const sections = document.querySelectorAll("section");
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("show"); });
+  }, { threshold: 0.2 });
+  sections.forEach(section => revealObserver.observe(section));
+
+  /* Accordion */
   const accordions = document.querySelectorAll(".accordion");
   accordions.forEach(acc => {
     acc.addEventListener("click", () => {
       acc.classList.toggle("active");
-      const span = acc.querySelector("span");
-      span.textContent = acc.classList.contains("active") ? "➖" : "➕";
+      acc.querySelector("span").textContent =
+        acc.classList.contains("active") ? "➖" : "➕";
     });
   });
+
+  /* Waveform */
+  function startWaveform(id) {
+    const wf = document.getElementById(id);
+    wf.innerHTML = "";
+    for (let i = 0; i < 18; i++) {
+      let bar = document.createElement("div");
+      bar.style.animationDelay = (i * 0.1) + "s";
+      wf.appendChild(bar);
+    }
+    wf.classList.add("wave-active");
+  }
+
+  accordions.forEach((acc, index) => {
+    acc.addEventListener("click", () => {
+      document.querySelectorAll(".waveform").forEach(w => w.classList.remove("wave-active"));
+      if (acc.classList.contains("active")) {
+        if (index === 0) startWaveform("wf-bhairavi");
+        if (index === 1) startWaveform("wf-yaman");
+        if (index === 2) startWaveform("wf-darbari");
+      }
+    });
+  });
+
+  /* Om audio removed; no auto-play behavior for Om */
+
+  /* Om controls removed */
+
+  /* Animations */
+  const style = document.createElement('style');
+  style.textContent = `
+        @keyframes omPulse {
+          0% {transform:scale(1);opacity:0.9;}
+          50% {transform:scale(1.25);opacity:1;text-shadow:0 0 25px #e7b3ff;}
+          100% {transform:scale(1);opacity:0.9;}
+        }
+        @keyframes fadeIn {
+          from {opacity:0;transform:translateY(20px);}
+          to {opacity:1;transform:translateY(0);}
+        }
+  `;
+  document.head.appendChild(style);
 </script>
 
 </body>

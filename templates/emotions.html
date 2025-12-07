@@ -1,85 +1,256 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Emotions – SwarSanidhya</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <style>
-      body {
-    font-family: 'Cinzel Decorative', cursive;
-    text-align: center;
-    background: url("https://img.freepik.com/free-vector/vasant-panchami-celebration-background-vector-illustration_460848-8867.jpg?semt=ais_incoming&w=740&q=80") no-repeat center center / cover;
-    padding: 20px;
-}
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Raga Music Therapy — Emotions</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+	<style>
+		:root{ --bg:#fff5f9; --card:#ffffff; --muted:#8b8b9a; --accent:#e79dd7; --accent-2:#ffdcec; --radius:12px }
+		*{box-sizing:border-box}
+		body{font-family:Inter,system-ui,Arial;background:var(--bg);margin:0;padding:28px;color:#111}
+		.wrap{max-width:1100px;margin:0 auto}
+		header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+		.logo{display:flex;align-items:center;gap:12px}
+		.logo .icon{width:44px;height:44px;border-radius:10px;background:linear-gradient(180deg,#ffdcec,#f7c7e9);display:flex;align-items:center;justify-content:center;font-weight:700}
+		h1{margin:0;font-size:20px}
+		.nav{display:flex;gap:10px;align-items:center}
 
-        h1 {
-            font-size: 2.5em;
-            color: #4b2c20;
-        }
-        select, button {
-            font-size: 1.2em;
-            padding: 8px 12px;
-            margin: 10px;
-            border-radius: 10px;
-            border: none;
-            cursor: pointer;
-        }
-        button {
-            background: #4b2c20;
-            color: white;
-        }
-        .result {
-            margin-top: 20px;
-            font-size: 1.3em;
-            font-weight: bold;
-            color: #2d1b15;
-        }
-    </style>
+		.hero{background:linear-gradient(180deg,#fff,#fff);padding:28px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,0.04);margin-bottom:18px;text-align:center}
+		.hero h2{margin:0 0 8px 0}
+		.hero p{margin:0;color:var(--muted)}
+
+		.emoji-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+		.emoji-card{background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(0,0,0,0.03);display:flex;gap:12px;align-items:center;cursor:pointer}
+		.emoji-card .ico{font-size:26px}
+		.emoji-card .meta{flex:1}
+		.emoji-card .meta h4{margin:0;font-size:15px}
+		.emoji-card .meta p{margin:4px 0 0 0;color:var(--muted);font-size:13px}
+
+		.explore{display:flex;align-items:center;gap:8px;justify-content:center;margin:22px 0;color:var(--muted)}
+
+		.raga-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+		.raga{background:linear-gradient(180deg,var(--accent-2),#fff);border-radius:12px;padding:14px;border:1px solid rgba(0,0,0,0.03);box-shadow:0 8px 30px rgba(0,0,0,0.04)}
+		.raga .thumb{height:120px;border-radius:10px;background:linear-gradient(180deg,#ffdcec,#f7c7e9);display:flex;align-items:center;justify-content:center;color:#6a2e6a;font-weight:700}
+		.raga h3{margin:12px 0 6px 0;font-size:16px}
+		.raga p{margin:0;color:var(--muted);font-size:13px}
+
+		/* player area (small) */
+		.player-row{margin-top:18px;display:flex;gap:12px;align-items:center}
+		audio{width:100%;outline:none}
+
+		@media (max-width:920px){.emoji-grid{grid-template-columns:repeat(2,1fr)}.raga-grid{grid-template-columns:repeat(1,1fr)}}
+	</style>
 </head>
 <body>
-    <h1>💖 Ragas for Emotions</h1>
+	<div class="wrap">
+		<header>
+			<div class="logo">
+				<div class="icon">♪</div>
+				<div>
+					<h1>RagaMusic</h1>
+					<div style="font-size:12px;color:var(--muted)">Flowchart • Emotions</div>
+				</div>
+			</div>
+			<nav class="nav">
+				<a href="/">Home</a>
+				<a href="/therapy" style="background:linear-gradient(90deg,#ffdcec,#f7c7e9);padding:8px 12px;border-radius:8px;color:#6a2e6a;text-decoration:none">Therapy</a>
+				<a href="/emotions">Emotions</a>
+			</nav>
+		</header>
 
-    <p>Select your current mood:</p>
-    <select id="moodSelector">
-        <option value="Joy">😊 Joy</option>
-        <option value="Peace">🌸 Peace</option>
-        <option value="Sadness">😢 Sadness</option>
-        <option value="Energy">⚡ Energy</option>
-        <option value="Love">❤️ Love</option>
-        <option value="Devotion">🙏 Devotion</option>
-        <option value="Loneliness">🌙 Loneliness</option>
-        <option value="Romantic">💞 Romantic</option>
-        <option value="Hope">🌈 Hope</option>
-        <option value="Anger">🔥 Anger</option>
-        <option value="Confidence">💪 Confidence</option>
-    </select>
-    <button onclick="showRaga()">Find My Raga</button>
+		<section class="hero">
+			<h2>How are you feeling today?</h2>
+			<p>Select your current emotional state to get personalized raga recommendations</p>
+			<div style="max-width:720px;margin:14px auto">
+				<div style="display:flex;gap:10px">
+					<input id="user_input" placeholder="Type how you feel (eg. I feel stressed)" style="flex:1;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06)" />
+					<button onclick="detectMood()" style="padding:10px 14px;border-radius:8px;border:none;background:#ffdcec;color:#6a2e6a;font-weight:600">Detect</button>
+				</div>
+				<div id="result" style="margin-top:8px;color:var(--muted)"></div>
 
-    <div class="result" id="result"></div>
+				<!-- Collapsible Guide: quick example phrases -->
+				<div style="margin-top:12px;max-width:720px;margin-left:auto;margin-right:auto">
+				  <div style="display:flex;justify-content:space-between;align-items:center">
+				    <small style="color:var(--muted)">Need example phrases?</small>
+				    <button id="guideToggle" onclick="toggleGuide()" style="background:none;border:1px solid rgba(0,0,0,0.06);padding:6px 8px;border-radius:8px;cursor:pointer">Show Examples</button>
+				  </div>
+				  <div id="guideCard" class="guide-card" style="display:none;margin-top:8px;background:#fff;border-radius:12px;padding:12px;border:1px solid rgba(0,0,0,0.04);box-shadow:0 6px 18px rgba(0,0,0,0.03)">
+				    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+				      <strong>Quick Examples — paste and Detect</strong>
+				      <small style="color:var(--muted)">Tap a line to copy</small>
+				    </div>
+				    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+				      <button class="guide-line" onclick="copyExample('I feel romantic and loving')">Romantic — I feel romantic and loving</button>
+				      <button class="guide-line" onclick="copyExample('I\'m so happy and excited today!')">Happy — I'm so happy and excited today!</button>
+				      <button class="guide-line" onclick="copyExample('I feel calm and relaxed, very peaceful')">Calm — I feel calm and relaxed</button>
+				      <button class="guide-line" onclick="copyExample('I am stressed with deadlines and can\'t focus')">Stressed — I am stressed with deadlines</button>
+				      <button class="guide-line" onclick="copyExample('I feel anxious and my heart is racing')">Anxious — I feel anxious</button>
+				      <button class="guide-line" onclick="copyExample('I\'m feeling down and tearful today')">Sad — I'm feeling down</button>
+				      <button class="guide-line" onclick="copyExample('I feel pumped and full of energy')">Energetic — I feel pumped</button>
+				      <button class="guide-line" onclick="copyExample('I\'m furious and really angry right now')">Angry — I'm furious right now</button>
+				      <button class="guide-line" onclick="copyExample('I\'m exhausted and just want to sleep')">Tired — I'm exhausted</button>
+				      <button class="guide-line" onclick="copyExample('I\'m focused and in the zone, working well')">Focused — I'm focused in the zone</button>
+				      <button class="guide-line" onclick="copyExample('I\'m feeling nostalgic about old memories')">Nostalgic — I'm feeling nostalgic</button>
+				      <button class="guide-line" onclick="copyExample('I feel hopeful about the future')">Hopeful — I feel hopeful</button>
+				      <button class="guide-line" onclick="copyExample('I\'m confused and don\'t know what to choose')">Confused — I'm confused</button>
+				      <button class="guide-line" onclick="copyExample('This is boring — I feel uninterested')">Bored — This is boring</button>
+				      <button class="guide-line" onclick="copyExample('I feel tranquil and at peace')">Serene — I feel tranquil</button>
+				    </div>
+				    <div style="margin-top:8px;font-size:12px;color:var(--muted)">Tip: If the top suggestion isn't right, click a different candidate button below.</div>
+				  </div>
+				</div>
+			</div>
+		</section>
 
-    <p><a href="{{ url_for('home') }}">⬅ Back to Home</a></p>
+		<section>
+			<div class="emoji-grid">
+				<div class="emoji-card" data-mood="calm" onclick="sendEmojiMood('calm')">
+					<div class="ico">😌</div>
+					<div class="meta"><h4>Calm</h4><p>Peaceful</p></div>
+				</div>
+				<div class="emoji-card" data-mood="peaceful" onclick="sendEmojiMood('peaceful')">
+					<div class="ico">🕊️</div>
+					<div class="meta"><h4>Peaceful</h4><p>Serene</p></div>
+				</div>
+				<div class="emoji-card" data-mood="anxious" onclick="sendEmojiMood('anxious')">
+					<div class="ico">😰</div>
+					<div class="meta"><h4>Anxious</h4><p>Nervous</p></div>
+				</div>
+				<div class="emoji-card" data-mood="stressed" onclick="sendEmojiMood('stressed')">
+					<div class="ico">😣</div>
+					<div class="meta"><h4>Stressed</h4><p>Tense</p></div>
+				</div>
 
-    <script>
-        function showRaga() {
-            let mood = document.getElementById("moodSelector").value;
-            let ragaMap = {
-                "Joy": "🎶 Raga Desh",
-                "Peace": "🎶 Raga Yaman",
-                "Sadness": "🎶 Raga Todi",
-                "Energy": "🎶 Raga Bhairavi",
-                "Love": "🎶 Raga Kafi",
-                "Devotion": "🎶 Raga Bhairav",
-                "Loneliness": "🎶 Raga Darbari Kanada",
-                "Romantic": "🎶 Raga Pilu",
-                "Hope": "🎶 Raga Hamsadhwani",
-                "Anger": "🎶 Raga Malkauns",
-                "Confidence": "🎶 Raga Bihag"
-            };
+				<div class="emoji-card" data-mood="sad" onclick="sendEmojiMood('sad')">
+					<div class="ico">😢</div>
+					<div class="meta"><h4>Sad</h4><p>Reflective</p></div>
+				</div>
+				<div class="emoji-card" data-mood="joyful" onclick="sendEmojiMood('joyful')">
+					<div class="ico">😄</div>
+					<div class="meta"><h4>Joyful</h4><p>Light</p></div>
+				</div>
+				<div class="emoji-card" data-mood="happy" onclick="sendEmojiMood('happy')">
+					<div class="ico">😊</div>
+					<div class="meta"><h4>Happy</h4><p>Cheerful</p></div>
+				</div>
+				<div class="emoji-card" data-mood="energetic" onclick="sendEmojiMood('energetic')">
+					<div class="ico">⚡</div>
+					<div class="meta"><h4>Energetic</h4><p>Lively</p></div>
+				</div>
 
-            document.getElementById("result").innerHTML = 
-                "✨ Based on your mood (" + mood + "), listen to: <br><b>" + ragaMap[mood] + "</b>";
-        }
-    </script>
+				<div class="emoji-card" data-mood="tired" onclick="sendEmojiMood('tired')">
+					<div class="ico">😴</div>
+					<div class="meta"><h4>Tired</h4><p>Low energy</p></div>
+				</div>
+				<div class="emoji-card" data-mood="angry" onclick="sendEmojiMood('angry')">
+					<div class="ico">😡</div>
+					<div class="meta"><h4>Angry</h4><p>Frustrated</p></div>
+				</div>
+				<div class="emoji-card" data-mood="contemplative" onclick="sendEmojiMood('contemplative')">
+					<div class="ico">🤔</div>
+					<div class="meta"><h4>Contemplative</h4><p>Thoughtful</p></div>
+				</div>
+				<div class="emoji-card" data-mood="romantic" onclick="sendEmojiMood('romantic')">
+					<div class="ico">💖</div>
+					<div class="meta"><h4>Romantic</h4><p>Warm</p></div>
+				</div>
+			</div>
+
+			<div class="explore">♪ Explore All Ragas</div>
+
+			<div class="raga-grid">
+				<div class="raga">
+					<div class="thumb">Raga Yaman</div>
+					<h3>Raga Yaman</h3>
+					<p>A serene evening raga that brings peace and tranquility to the mind</p>
+				</div>
+				<div class="raga">
+					<div class="thumb">Raga Bhairavi</div>
+					<h3>Raga Bhairavi</h3>
+					<p>An early morning raga known for its devotional and compassionate nature</p>
+				</div>
+				<div class="raga">
+					<div class="thumb">Raga Darbari</div>
+					<h3>Raga Darbari</h3>
+					<p>A majestic late-night raga that inspires depth and contemplation</p>
+				</div>
+			</div>
+
+			<div class="player-row">
+				<div id="nowPlaying" style="min-width:220px;padding:8px 12px;border-radius:8px;background:#fff;border:1px solid rgba(0,0,0,0.04);font-weight:600;color:#6a2e6a">No raga playing</div>
+				<audio id="player" controls></audio>
+			</div>
+		</section>
+	</div>
+
+	<script>
+		// Keep backend hooks unchanged: /detect_mood (POST) and /get_ragas (GET)
+		async function detectMood(){
+			const userText = document.getElementById('user_input').value.trim();
+			if(!userText){ alert('Please type something about your mood!'); return; }
+			document.getElementById('result').innerText = 'Detecting...';
+			try{
+				const res = await fetch('/detect_mood',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:userText})});
+				const data = await res.json();
+				if(data.error){ document.getElementById('result').innerText = data.error; return; }
+				// data.candidates => [{emotion, score}, ...]
+				const candidates = data.candidates || [];
+				if(!candidates.length){ document.getElementById('result').innerText = 'No mood detected'; return; }
+				// render clickable candidate buttons
+				let html = '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">';
+				candidates.forEach((c, i)=>{
+					const percent = Math.round((c.score||0)*100);
+					html += `<button onclick="selectCandidate('${c.emotion}')" style="padding:8px 10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:#fff">${c.emotion} <small style=\"color:#777;margin-left:6px\">${percent}%</small></button>`;
+				});
+				html += '</div>';
+				document.getElementById('result').innerHTML = html;
+
+				// auto-select best candidate after a short pause
+				setTimeout(()=>{ if(candidates[0] && candidates[0].emotion) sendEmojiMood(candidates[0].emotion); }, 700);
+			}catch(e){ console.error(e); document.getElementById('result').innerText = 'Error detecting mood'; }
+		}
+
+		function selectCandidate(emotion){
+			// user clicked a candidate — play raga for that mood
+			document.getElementById('result').innerText = 'Selected: ' + emotion;
+			sendEmojiMood(emotion);
+		}
+
+		// copy example into input and focus
+		function copyExample(text){
+			document.getElementById('user_input').value = text;
+			document.getElementById('user_input').focus();
+		}
+
+		function toggleGuide(){
+			const card = document.getElementById('guideCard');
+			const btn = document.getElementById('guideToggle');
+			if(!card || !btn) return;
+			if(card.style.display === 'none' || card.style.display === ''){
+				card.style.display = 'block';
+				btn.innerText = 'Hide Examples';
+			} else {
+				card.style.display = 'none';
+				btn.innerText = 'Show Examples';
+			}
+		}
+
+		async function sendEmojiMood(mood){
+			// Query backend for raga files (keeps same behavior)
+			try{
+				let res = await fetch(`/get_ragas?emotion=${encodeURIComponent(mood)}`);
+				let ragas = await res.json();
+				if(!ragas || ragas.length===0){ res = await fetch('/get_ragas?emotion=yaman'); ragas = await res.json(); }
+				if(!ragas || ragas.length===0){ document.getElementById('nowPlaying').innerText = 'No raga found'; alert('No raga found for this mood'); return; }
+				const player = document.getElementById('player');
+				// update now playing label
+				document.getElementById('nowPlaying').innerText = `Playing: ${ragas[0].name} — ${ragas[0].file}`;
+				player.src = `/audio/${ragas[0].file}`;
+				player.play().catch(()=>{});
+			}catch(err){ console.error(err); alert('Error fetching raga'); }
+		}
+	</script>
 </body>
 </html>
+***“रागः चित्तं हरति।”***

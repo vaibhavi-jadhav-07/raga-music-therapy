@@ -4,326 +4,263 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SwarSanidhya – Explore Ragas 🎶</title>
+
 <style>
   body {
-    font-family: 'Comic Sans MS', cursive, sans-serif;
+    font-family: 'Comic Sans MS', cursive;
     margin: 0;
-    padding: 0;
-    background: linear-gradient(135deg, #ffe6e6, #e6f7ff, #fff0e6);
-    color: #333;
+    background: linear-gradient(135deg, #ffe6f2, #e6f7ff, #fff0e6);
+    color: #444;
     overflow-x: hidden;
   }
+
   header {
     background: #ff4d94;
     color: white;
     text-align: center;
     padding: 20px;
-    font-size: 1.5em;
+    font-size: 1.7em;
     border-bottom-left-radius: 30px;
     border-bottom-right-radius: 30px;
   }
-  h1, h2 {
-    text-align: center;
-    color: #ff4d94;
-  }
+
   section {
     margin: 40px auto;
-    padding: 30px;
     width: 90%;
     max-width: 1000px;
+    padding: 30px;
     background: white;
     border-radius: 20px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
     animation: fadeInUp 1s ease;
   }
+
+  h2 {
+    text-align: center;
+    color: #ff4d94;
+    margin-bottom: 10px;
+  }
+
   table {
     width: 100%;
     border-collapse: collapse;
-    margin: 20px 0;
+    margin-top: 20px;
   }
   th, td {
-    border: 1px solid #ffb3d9;
+    border: 2px solid #ffd1ea;
     padding: 12px;
     text-align: center;
   }
-  th { background: #ffe6f0; color: #ff1a75; }
-  .compare { display: flex; justify-content: center; gap: 20px; margin: 20px 0; }
+  th { background: #ffe6f7; color: #ff1a75; }
+
   button {
     background: #ff80bf;
     color: white;
     border: none;
-    padding: 10px 20px;
-    margin-top: 10px;
-    border-radius: 15px;
+    padding: 10px 18px;
+    border-radius: 12px;
     cursor: pointer;
-    transition: 0.3s;
   }
   button:hover { background: #ff4d94; }
-  audio { display: block; margin-top: 10px; }
-  .story, .song, .activity { margin: 20px 0; padding: 20px; border: 2px dashed #ffb3d9; border-radius: 15px; transition: transform 0.3s; }
-  .story:hover, .song:hover, .activity:hover { transform: scale(1.03); background: #fff5f9; }
-  .draggable, .dropzone { display: inline-block; margin: 10px; padding: 10px 20px; border-radius: 10px; font-weight: bold; cursor: pointer; }
-  .draggable { background: #ffe6f0; }
-  .dropzone { background: #f0f7ff; min-width: 80px; min-height: 40px; }
-  .correct { background-color: #a0ff9e !important; }
-  .wrong { background-color: #ff9999 !important; }
-  footer { text-align: center; background: #ff4d94; color: white; padding: 15px; margin-top: 40px; border-top-left-radius: 30px; border-top-right-radius: 30px; }
 
-  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .story, .song, .activity {
+    border: 2px dashed #ffb3d9;
+    padding: 18px;
+    margin: 18px 0;
+    border-radius: 15px;
+    transition: 0.3s;
+  }
+
+  .story:hover, .song:hover, .activity:hover {
+    background: #fff5fb;
+    transform: scale(1.03);
+  }
+
+  footer {
+    background: #ff4d94;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    margin-top: 40px;
+  }
+
+  /* Cute Animations */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Raga Memory Game */
+  #memoryGame {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    justify-items: center;
+    margin-top: 20px;
+  }
+
+  .card {
+    width: 120px;
+    height: 120px;
+    background: #ffd6ec;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 10px #ffc2e4;
+  }
+
+  .flipped {
+    background: #ffffff;
+    border: 3px solid #ff4d94;
+    box-shadow: 0 0 12px #ff99cc;
+  }
+
+  .matched {
+    background: #b6ffb6 !important;
+    border: 3px solid #4cd64c !important;
+    color: #2f7a2f !important;
+    cursor: default;
+  }
 </style>
 </head>
+
 <body>
 
 <header>🎶 Explore Ragas – SwarSanidhya 🎶</header>
 
-<!-- Fusion & Bollywood Connection -->
+<!-- Bollywood & Fusion -->
 <section>
 <h2>🎬 Fusion & Bollywood Connection</h2>
-<p style="text-align:center;">Discover how classical ragas live in Bollywood & fusion music!</p>
-
 <table>
-<tr><th>Raga</th><th>Mood</th><th>Bollywood/Fusion Song</th><th>Listen</th></tr>
-<tr><td>Yaman</td><td>Romantic, soulful</td><td>“Chandni Raat Hai”</td><td><button onclick="alert('Play Yaman Song')">🎧 Play</button></td></tr>
-<tr><td>Bhairavi</td><td>Devotional, emotional</td><td>Bhajans & film songs</td><td><button onclick="alert('Play Bhairavi Song')">🎧 Play</button></td></tr>
-<tr><td>Darbari Kanada</td><td>Intense, deep</td><td>Ghazals & film BGM</td><td><button onclick="alert('Play Darbari Song')">🎧 Play</button></td></tr>
-<tr><td>Desh</td><td>Patriotic, festive</td><td>“Vande Mataram”</td><td><button onclick="alert('Play Desh Song')">🎧 Play</button></td></tr>
+<tr><th>Raga</th><th>Mood</th><th>Bollywood Song</th><th>Listen</th></tr>
+<tr><td>Yaman</td><td>Soulful</td><td>“Chandni Raat Hai”</td>
+<td><button>🎧 Play</button></td></tr>
+<tr><td>Bhairavi</td><td>Emotional</td><td>Bhajans & Film</td>
+<td><button>🎧 Play</button></td></tr>
+<tr><td>Darbari</td><td>Deep</td><td>Ghazals</td>
+<td><button>🎧 Play</button></td></tr>
 </table>
-
-<div class="compare">
-<button onclick="alert('Classical Yaman Clip')">🎻 Classical Version</button>
-<button onclick="alert('Bollywood Yaman Clip')">🎬 Bollywood Version</button>
-</div>
+ 
 </section>
 
-<!-- Children’s Section -->
+<!-- Kids Stories -->
 <section>
 <h2>🌈 Children’s Musical World 🎵</h2>
 
-<!-- Stories -->
 <div class="story">
-<h3>🐦 The Singing Bird & The Forest</h3>
-<p>Once upon a time, a little bird sang in Raga Bhairavi. The sad forest became alive with joy! 🌳✨</p>
-<button onclick="alert('Playing Story Clip: Singing Bird')">▶ Play Story Clip</button>
+<h3>🐦 Singing Bird Story</h3>
+<p>A little bird sang in Raga Bhairavi, and the sad forest smiled again. 🌳✨</p>
+<button>▶ Play Story</button>
 </div>
 
 <div class="story">
-<h3>🦁 The Lion Who Loved Music</h3>
-<p>A mighty lion roared, but when he heard a boy singing in Raga Yaman, he became calm 🦁🎵.</p>
-<button onclick="alert('Playing Story Clip: Lion & Music')">▶ Play Story Clip</button>
-</div>
-
-<!-- Anga Geet -->
-<div class="song">
-<h3>🌙 Marathi Lullaby – झोपाळ्यावर झोपवते</h3>
-<audio controls><source src="sample-lullaby.mp3" type="audio/mpeg">Your browser does not support audio.</audio>
+<h3>🦁 The Lion & Music</h3>
+<p>A fierce lion calmed down when a child sang softly in Raga Yaman 🦁🎵</p>
+<button>▶ Play Story</button>
 </div>
 
 <div class="song">
-<h3>☀️ Hindi Folk Song – Nani Teri Morni</h3>
-<audio controls><source src="sample-folk.mp3" type="audio/mpeg">Your browser does not support audio.</audio>
+<h3>🌙 Marathi Lullaby</h3>
+<audio controls>
+  <source src="sample-lullaby.mp3">
+</audio>
 </div>
+</section>
 
-<!-- Fun Activities -->
-<h2>🎲 Fun Activities</h2>
+<!-- 🎨 Raga Memory Game -->
+<section>
+<h2>🧠🎶 Raga Memory Flip Game</h2>
+<p style="text-align:center;">Match each Raga with its Mood! Tap to flip cards 💖</p>
 
-<!-- Swar Match Game -->
-<div class="activity">
-<h3>🎶 Swar Match Game</h3>
-<p>Drag the swaras to match their symbols!</p>
-<div>
-<div class="draggable" draggable="true" id="Sa">Sa 🌞</div>
-<div class="draggable" draggable="true" id="Re">Re 🌧️</div>
-<div class="draggable" draggable="true" id="Ga">Ga 🌸</div>
-<div class="draggable" draggable="true" id="Ma">Ma 🌙</div>
-<div class="draggable" draggable="true" id="Pa">Pa ⭐</div>
-</div>
-<div>
-<div class="dropzone" data-match="Sa">Drop Here</div>
-<div class="dropzone" data-match="Re">Drop Here</div>
-<div class="dropzone" data-match="Ga">Drop Here</div>
-<div class="dropzone" data-match="Ma">Drop Here</div>
-<div class="dropzone" data-match="Pa">Drop Here</div>
-</div>
-</div>
+<div id="memoryGame"></div>
 
-<!-- Raga Time Quiz -->
-<div class="activity">
-<h3>⏰ Raga Time Quiz</h3>
-<p>When is Raga Yaman usually sung?</p>
-<button onclick="checkAnswer(this,'wrong')">Morning 🌅</button>
-<button onclick="checkAnswer(this,'correct')">Evening 🌆</button>
-<button onclick="checkAnswer(this,'wrong')">Night 🌙</button>
-<p id="quizResult"></p>
-</div>
+<p id="memoryResult" style="text-align:center; margin-top:15px; font-size:1.2rem; color:#ff4d94;"></p>
+</section>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Instrument Simulation Game 🥁</title>
-<style>
-body {
-  font-family: 'Comic Sans MS', cursive, sans-serif;
-  text-align: center;
-  background: linear-gradient(135deg, #ffe6e6, #e6f7ff, #fff0e6);
-  color: #333;
-  margin: 0;
-  padding: 20px;
-}
-h1 { color: #ff4d94; }
-button {
-  padding: 15px 25px;
-  font-size: 1.2em;
-  border-radius: 15px;
-  border: none;
-  background: #ff80bf;
-  color: white;
-  cursor: pointer;
-  margin: 10px;
-  transition: 0.3s;
-}
-button.active { background: #ff1a75; transform: scale(1.1); }
-button:hover { background: #ff4d94; }
-#feedback { font-size: 1.2em; margin-top: 20px; }
-#score { font-size: 1.3em; margin-top: 10px; color: #1a7dff; }
-</style>
-</head>
-<body>
-
-<h1>🥁 Instrument Simulation Game</h1>
-<p>Click the instrument in rhythm with the beat!</p>
-
-<button id="startBtn">▶ Start Game</button>
-
-<div id="instruments">
-  <button id="tablaBtn">Tabla</button>
-  <button id="mridangBtn">Mridang</button>
-  <button id="dholakBtn">Dholak</button>
-</div>
-
-<p id="feedback"></p>
-<p id="score">Score: 0</p>
-
-<!-- Audio placeholders -->
-<audio id="tablaAudio" src="tabla.mp3"></audio>
-<audio id="mridangAudio" src="mridang.mp3"></audio>
-<audio id="dholakAudio" src="dholak.mp3"></audio>
+<footer>
+⬅ Back to Home | SwarSanidhya © 2025
+</footer>
 
 <script>
-const startBtn = document.getElementById('startBtn');
-const tablaBtn = document.getElementById('tablaBtn');
-const mridangBtn = document.getElementById('mridangBtn');
-const dholakBtn = document.getElementById('dholakBtn');
+/* ===== MEMORY GAME ===== */
 
-const feedback = document.getElementById('feedback');
-const scoreDisplay = document.getElementById('score');
+const cardsData = [
+  {text:"Yaman", type:"raga"},
+  {text:"Calm Evening", type:"mood"},
+  {text:"Bhairavi", type:"raga"},
+  {text:"Emotional Healing", type:"mood"},
+  {text:"Darbari", type:"raga"},
+  {text:"Deep Night", type:"mood"}
+];
 
-const tablaAudio = document.getElementById('tablaAudio');
-const mridangAudio = document.getElementById('mridangAudio');
-const dholakAudio = document.getElementById('dholakAudio');
+const game = document.getElementById("memoryGame");
+let firstCard = null, lock = false, matched = 0;
 
-let beatSequence = ['tabla','mridang','dholak','tabla','mridang','dholak']; // can expand
-let beatInterval = 1000; // ms between beats
-let currentBeat = 0;
-let score = 0;
-let intervalId;
+/* Shuffle cards */
+const shuffled = cardsData.sort(() => Math.random() - 0.5);
 
-function highlightInstrument(instrument){
-  tablaBtn.classList.remove('active');
-  mridangBtn.classList.remove('active');
-  dholakBtn.classList.remove('active');
+/* Create cards */
+shuffled.forEach((item, index) => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.dataset.value = item.text;
+  card.dataset.type = item.type;
+  card.dataset.index = index;
+  card.innerHTML = "❓";
+  game.appendChild(card);
 
-  if(instrument==='tabla') tablaBtn.classList.add('active');
-  else if(instrument==='mridang') mridangBtn.classList.add('active');
-  else if(instrument==='dholak') dholakBtn.classList.add('active');
-}
+  card.addEventListener("click", () => flipCard(card));
+});
 
-function playAudio(instrument){
-  if(instrument==='tabla') { tablaAudio.currentTime=0; tablaAudio.play(); }
-  else if(instrument==='mridang') { mridangAudio.currentTime=0; mridangAudio.play(); }
-  else if(instrument==='dholak') { dholakAudio.currentTime=0; dholakAudio.play(); }
-}
+/* Flip card logic */
+function flipCard(card) {
+  if (lock || card.classList.contains("matched") || card === firstCard) return;
 
-function startGame(){
-  score=0;
-  scoreDisplay.textContent='Score: 0';
-  currentBeat=0;
-  feedback.textContent='Follow the instrument sequence!';
-  intervalId = setInterval(()=>{
-    if(currentBeat>=beatSequence.length){
-      clearInterval(intervalId);
-      feedback.textContent='🎉 Game Over! Your Score: '+score;
-      tablaBtn.classList.remove('active');
-      mridangBtn.classList.remove('active');
-      dholakBtn.classList.remove('active');
-      return;
-    }
-    let instrument = beatSequence[currentBeat];
-    highlightInstrument(instrument);
-    playAudio(instrument);
-    currentBeat++;
-  }, beatInterval);
-}
+  card.classList.add("flipped");
+  card.innerHTML = card.dataset.value;
 
-function checkClick(clickedInstrument){
-  let correctInstrument = beatSequence[currentBeat-1]; // last beat shown
-  if(clickedInstrument===correctInstrument){
-    score++;
-    feedback.textContent='✅ Correct!';
+  if (!firstCard) {
+    firstCard = card;
   } else {
-    feedback.textContent='❌ Wrong instrument!';
+    lock = true;
+
+    let match =
+       (firstCard.dataset.type !== card.dataset.type) &&
+       (firstCard.dataset.value.includes("Yaman") && card.dataset.value.includes("Calm") ||
+        firstCard.dataset.value.includes("Bhairavi") && card.dataset.value.includes("Emotional") ||
+        firstCard.dataset.value.includes("Darbari") && card.dataset.value.includes("Night"));
+
+    if (match) {
+      firstCard.classList.add("matched");
+      card.classList.add("matched");
+      matched += 2;
+      document.getElementById("memoryResult").innerText = "💖 Match Found!";
+
+      firstCard = null;
+      lock = false;
+
+      if (matched === cardsData.length)
+        document.getElementById("memoryResult").innerText = "🎉 You matched all ragas!";
+    }
+    else {
+      setTimeout(() => {
+        firstCard.classList.remove("flipped");
+        card.classList.remove("flipped");
+        firstCard.innerHTML = "❓";
+        card.innerHTML = "❓";
+        firstCard = null;
+        lock = false;
+      }, 900);
+    }
   }
-  scoreDisplay.textContent='Score: '+score;
 }
-
-// Button click events
-startBtn.addEventListener('click', startGame);
-tablaBtn.addEventListener('click', ()=>checkClick('tabla'));
-mridangBtn.addEventListener('click', ()=>checkClick('mridang'));
-dholakBtn.addEventListener('click', ()=>checkClick('dholak'));
-</script>
-
-</body>
-</html>
-
-
-<footer>⬅ Back to Home | SwarSanidhya © 2025</footer>
-
-<script>
-  // Drag & Drop Swar Match
-  const draggables = document.querySelectorAll('.draggable');
-  const dropzones = document.querySelectorAll('.dropzone');
-
-  draggables.forEach(draggable => {
-    draggable.addEventListener('dragstart', e => { e.dataTransfer.setData('text', e.target.id); });
-  });
-
-  dropzones.forEach(zone => {
-    zone.addEventListener('dragover', e => e.preventDefault());
-    zone.addEventListener('drop', e => {
-      const id = e.dataTransfer.getData('text');
-      if(zone.dataset.match===id){
-        zone.textContent=id+' ✅';
-        zone.classList.add('correct');
-      } else {
-        zone.textContent=id+' ❌';
-        zone.classList.add('wrong');
-      }
-    });
-  });
-
-  // Raga Quiz
-  function checkAnswer(button, result){
-    const res=document.getElementById('quizResult');
-    if(result==='correct') res.textContent='🎉 Correct! Raga Yaman is sung in the Evening 🌆';
-    else res.textContent='❌ Wrong! Try again.';
-  }
-
-  // Rhythm Clap
-  function playBeat(){
-    alert('🎵 Ta Dha | Ta Ke | Dhin Na 🎵\nTry clicking in rhythm!');
-  }
 </script>
 
 </body>

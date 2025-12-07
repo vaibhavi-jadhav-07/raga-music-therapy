@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,10 +36,6 @@
             margin-bottom: 15px;
         }
 
-        .emoji {
-            font-size: 2rem;
-        }
-
         p {
             font-size: 1.3rem;
             font-style: italic;
@@ -66,8 +61,20 @@
             background: linear-gradient(135deg, #ff9f1c, #d72638);
         }
 
-        /* Anime aesthetic floating effect */
-        .floating-notes {
+        a {
+            color: #ffdf80;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 8px;
+        }
+
+        a:hover {
+            color: #ff9f1c;
+            text-shadow: 0px 0px 10px #ffdf80;
+        }
+
+        /* Floating notes + swars aesthetic */
+        .floating-elements {
             position: absolute;
             top: 0;
             left: 0;
@@ -77,13 +84,15 @@
             overflow: hidden;
         }
 
-        .note {
+        .note, .swar {
             position: absolute;
-            font-size: 2rem;
-            animation: float 10s linear infinite;
+            font-size: 1.8rem;
+            animation: float 12s linear infinite;
             opacity: 0.7;
-            color: #ffdf80;
         }
+
+        .note { color: #ffdf80; }
+        .swar { color: #ffb6c1; font-weight: bold; text-shadow: 0 0 10px #ffdf80; }
 
         @keyframes float {
             0% {
@@ -103,55 +112,92 @@
 </head>
 <body>
     <div class="overlay">
-    <h1>🎶 SwarSanidhya 🎶</h1>
-    <p>"Where every Raga becomes a pathway to peace and healing."</p>
+        <h1>🎶 SwarSanidhya 🎶</h1>
+        <p>"Where every Raga becomes a pathway to peace and healing."</p>
 
-    <!-- Button to toggle ragas -->
-    <button onclick="
-        let info=document.getElementById('raga-info');
-        info.style.display = (info.style.display==='block' ? 'none' : 'block');
-    ">
-        Explore Ragas
-    </button>
+        <button onclick="
+            let info=document.getElementById('raga-info');
+            info.style.display = (info.style.display==='block' ? 'none' : 'block');
+        ">
+            Explore Ragas
+        </button>
 
+        <div class="nav-links" style="margin-top: 20px;">
+            <a href="{{ url_for('therapy') }}">🎵 Therapy</a> |
+            <a href="{{ url_for('emotions') }}">💖 Emotions</a> |
+            <a href="{{ url_for('ragas') }}">🎶 Explore Ragas</a>
+        </div>
 
-    <!-- 🔹 Navigation links -->
-    <div class="nav-links" style="margin-top: 20px;">
-        <a href="{{ url_for('therapy') }}">🎵 Therapy</a> |
-        <a href="{{ url_for('emotions') }}">💖 Emotions</a> |
-        <a href="{{ url_for('ragas') }}">🎶 Explore Ragas</a>
+        <div id="raga-info" style="display:none; margin-top:20px; 
+            background: rgba(0,0,0,0.6); 
+            padding: 20px; 
+            border-radius: 15px; 
+            border: 2px solid #ffdf80; 
+            max-width: 600px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            box-shadow: 0px 0px 15px #ff9f1c;">
+            
+            <h2 style="color:#ffdf80; font-family: 'Cinzel Decorative', cursive;">Explore Ragas</h2>
+            <p style="font-style: italic; color:#f8f5f0;">Discover the healing power of music:</p>
+            <ul style="text-align: left; font-size: 1.1rem; color:#eaeaea; line-height: 1.6;">
+                <li><b>Bhairav</b> – Calms the mind in the morning.</li>
+                <li><b>Darbari</b> – Relieves tension and anxiety.</li>
+                <li><b>Yaman</b> – Inspires peace in the evening.</li>
+            </ul>
+        </div>
     </div>
 
-    <!-- Hidden Raga info section -->
-    <div id="raga-info" style="display:none; margin-top:20px; 
-        background: rgba(0,0,0,0.6); 
-        padding: 20px; 
-        border-radius: 15px; 
-        border: 2px solid #ffdf80; 
-        max-width: 600px; 
-        margin-left: auto; 
-        margin-right: auto; 
-        box-shadow: 0px 0px 15px #ff9f1c;">
-        
-        <h2 style="color:#ffdf80; font-family: 'Cinzel Decorative', cursive;">Explore Ragas</h2>
-        <p style="font-style: italic; color:#f8f5f0;">Discover the healing power of music:</p>
-        <ul style="text-align: left; font-size: 1.1rem; color:#eaeaea; line-height: 1.6;">
-            <li><b>Bhairav</b> – Calms the mind in the morning.</li>
-            <li><b>Darbari</b> – Relieves tension and anxiety.</li>
-            <li><b>Yaman</b> – Inspires peace in the evening.</li>
-        </ul>
-    </div>
-</div>
-
-
-    <!-- Floating anime notes -->
-    <div class="floating-notes">
+    <!-- Floating Notes and Swars -->
+    <div class="floating-elements">
         <div class="note" style="left: 10%; animation-delay: 0s;">🎵</div>
         <div class="note" style="left: 25%; animation-delay: 2s;">🎶</div>
         <div class="note" style="left: 40%; animation-delay: 4s;">🎼</div>
         <div class="note" style="left: 60%; animation-delay: 1s;">🎵</div>
         <div class="note" style="left: 75%; animation-delay: 3s;">🎶</div>
         <div class="note" style="left: 90%; animation-delay: 5s;">🎼</div>
+
+        <div class="swar" style="left: 15%; animation-delay: 1s;">सा</div>
+        <div class="swar" style="left: 30%; animation-delay: 3s;">रे</div>
+        <div class="swar" style="left: 45%; animation-delay: 5s;">गा</div>
+        <div class="swar" style="left: 55%; animation-delay: 2s;">मा</div>
+        <div class="swar" style="left: 70%; animation-delay: 4s;">पा</div>
+        <div class="swar" style="left: 80%; animation-delay: 6s;">ध</div>
+        <div class="swar" style="left: 90%; animation-delay: 7s;">नि</div>
     </div>
+
+    <!-- AI VOICE GREETING -->
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+
+            if (sessionStorage.getItem("voicePlayed")) return;
+
+            const msg = new SpeechSynthesisUtterance(
+                "System activated… Welcome to SwarSanidhya. Emotional resonance ready. Begin your raga healing experience."
+            );
+
+            msg.lang = "en-IN";
+            msg.pitch = 1.15;
+            msg.rate = 0.95;
+
+            const voices = speechSynthesis.getVoices();
+            const indianVoice = voices.find(v => v.lang.includes("en-IN"));
+            if (indianVoice) msg.voice = indianVoice;
+
+            speechSynthesis.onvoiceschanged = () => {
+                const voices = speechSynthesis.getVoices();
+                const indianVoice = voices.find(v => v.lang.includes("en-IN"));
+                if (indianVoice) msg.voice = indianVoice;
+                speechSynthesis.speak(msg);
+            };
+
+            setTimeout(() => {
+                if (!speechSynthesis.speaking) speechSynthesis.speak(msg);
+            }, 500);
+
+            sessionStorage.setItem("voicePlayed", "true");
+        });
+    </script>
+
 </body>
 </html>
